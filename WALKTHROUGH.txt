@@ -1,11 +1,14 @@
-Walkthrough video URL: NOT RECORDED
+Folio 3–5 minute walkthrough
 
-Suggested 3–5 minute outline:
-1. Open a seeded document and show the formatting toolbar, rename, edit, and autosave.
-2. Create a document, import a plain-text .txt file, and reopen it from the document list.
-3. Share a document with Gautham as an editor, switch accounts, then show the shared document.
-4. Briefly show the viewer permission and explain the mock identity limitation.
-5. Explain the Neon persistence choice, sanitizer, and the intentionally deferred work.
-6. Mention AI assistance, the validation tests, and the checks run.
+Video URL: PENDING — paste the unlisted recording URL here before submission.
 
-Record and replace the status above with the unlisted video URL before external submission.
+Suggested sequence:
+1. (0:00–0:30) Open the deployed Folio URL and introduce the focused shared-document workflow.
+2. (0:30–1:10) Enter anya@ajaia.demo and show the seeded workspace/documents.
+3. (1:10–2:00) Create a document, rename it, type and apply formatting (bold, italic, underline, heading, list, font/color/table), then reopen after autosave.
+4. (2:00–2:35) Import a small .md or .docx file and show the converted editable result.
+5. (2:35–3:35) Share with gautham@ajaia.demo as editor; use a separate browser/private window to demonstrate the recipient's shared view. Repeat with viewer access if time permits.
+6. (3:35–4:20) Explain Neon persistence, server-side sanitization, validation tests, and deliberate scope cuts.
+7. (4:20–4:50) State clearly that email-only demo identity is unverified; call out authenticated sessions and concurrent-edit conflict handling as next steps.
+
+Before recording, confirm the production app responds and Neon is configured. Never show database connection strings, API secrets, or private browser data.
