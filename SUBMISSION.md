@@ -10,7 +10,8 @@
 
 ## External items to finish before submission
 - [ ] **Google Drive folder link:** Not created. Google Drive integration is unavailable in this workspace; upload the repository/export and demo media to one Drive folder manually.
-- [ ] **Live product URL:** Vercel reports the latest docs commit deployment as **success / completed**. Open the [deployment details](https://vercel.com/anyajhas-projects/folio/316PujeDPxcBRaSwhuMe83KDtBa6), click **Visit**, and copy the public domain into the URL section below. Deployment status alone is not a smoke test; open the app and verify Neon-backed create/read/update/share.
+- [x] **Live product URL supplied:** https://folio-q924l8kfa-anyajhas-projects.vercel.app/ (provided by the project owner; complete a manual browser smoke test for login, database persistence, and sharing before sending to reviewers).
+
 - [ ] **Walkthrough video URL:** Record a 3–5 minute walkthrough, upload as unlisted, and replace the placeholder in `WALKTHROUGH.txt`.
 - [ ] **Screenshots/demo GIF:** Capture welcome, editor/formatting, import, share dialog, and shared recipient view; put them in `assets/`.
 - [ ] **Final checks:** Run `npm test`, `npm run lint`, and `npm run build` on the final revision.
@@ -35,5 +36,6 @@ All three belong to `ajaia.demo`. Enter the email in the welcome screen; the bro
 
 ## URLs
 - Repository: https://github.com/anyajha/folio
-- Production: **PENDING — copy from Visit on the [successful Vercel deployment](https://vercel.com/anyajhas-projects/folio/316PujeDPxcBRaSwhuMe83KDtBa6)**
+- Production: https://folio-q924l8kfa-anyajhas-projects.vercel.app/
+
 - Walkthrough: **PENDING — see WALKTHROUGH.txt**
