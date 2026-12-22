@@ -14,7 +14,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { getEmailDomain, normalizeEmail, ShareRole } from "@/lib/validation";
+import { ShareRole } from "@/lib/validation";
 
 type DocumentItem = {
   id: string;
@@ -168,10 +168,11 @@ function Avatar({ email, large = false }: { email: string; large?: boolean }) {
 }
 
 export default function Home() {
-  const [user, setUser] = useState<WorkspaceUser | null>(null);
-  const [loginEmail, setLoginEmail] = useState("");
-  const [loginError, setLoginError] = useState("");
-  const [loggingIn, setLoggingIn] = useState(false);
+  const user: WorkspaceUser = {
+    email: "anya@ajaia.demo",
+    name: "Anya",
+    domain: "ajaia.demo",
+  };
   const [documents, setDocuments] = useState<DocumentItem[]>([]);
   const [current, setCurrent] = useState<DocumentItem | null>(null);
   const [status, setStatus] = useState<Status>("loading");
@@ -275,24 +276,6 @@ export default function Home() {
     () => ownedShareDocuments.filter((document) => shareDocumentIds.includes(document.id)),
     [ownedShareDocuments, shareDocumentIds],
   );
-
-  useEffect(() => {
-    const savedEmail = window.localStorage.getItem("folio-user-email");
-    if (!savedEmail) return;
-    const timer = window.setTimeout(() => {
-      const email = normalizeEmail(savedEmail);
-      if (email) {
-        setUser({
-          email,
-          name: displayNameFor(email),
-          domain: getEmailDomain(email),
-        });
-      } else {
-        window.localStorage.removeItem("folio-user-email");
-      }
-    }, 0);
-    return () => window.clearTimeout(timer);
-  }, []);
 
   const refreshDocuments = useCallback(async (preferredId?: string) => {
     setStatus("loading");
@@ -878,78 +861,8 @@ export default function Home() {
     });
   }
 
-  async function logIn(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setLoggingIn(true);
-    setLoginError("");
-    try {
-      const result = await requestJson<{ user: WorkspaceUser }>("/api/session", {
-        method: "POST",
-        body: JSON.stringify({ email: loginEmail }),
-      });
-      window.localStorage.setItem("folio-user-email", result.user.email);
-      setUser(result.user);
-      setLoginEmail("");
-    } catch (issue) {
-      setLoginError(issue instanceof Error ? issue.message : "Could not open your workspace.");
-    } finally {
-      setLoggingIn(false);
-    }
-  }
-
-  function logOut() {
-    window.localStorage.removeItem("folio-user-email");
-    setUser(null);
-    setDocuments([]);
-    setCurrent(null);
-    setShareNotifications([]);
-    setEditingDocumentId(null);
-    setShareOpen(false);
-    setShareEmail("");
-    setMemberSearch("");
-    setError("");
-    setShareError("");
-    setStatus("loading");
-    setFilter("all");
-  }
-
   const ownedCount = documents.filter((document) => document.owner_email === userEmail).length;
   const sharedCount = documents.length - ownedCount;
-
-  if (!user) {
-    return (
-      <main className="signin-shell">
-        <section className="signin-card" aria-labelledby="signin-heading">
-          <div className="signin-brand">
-            <span className="signin-brand-mark"><span /><span /><span /></span>
-            <span>folio<span className="signin-brand-dot">.</span></span>
-          </div>
-          <span className="signin-eyebrow">YOUR COMPANY WORKSPACE</span>
-          <h1 id="signin-heading">Good work starts together.</h1>
-          <p className="signin-description">
-            Enter your company email to open your team workspace. People with the same email domain share one private space.
-          </p>
-          <form className="signin-form" onSubmit={(event) => void logIn(event)}>
-            <label htmlFor="company-email">Company email</label>
-            <input
-              id="company-email"
-              type="email"
-              value={loginEmail}
-              onChange={(event) => setLoginEmail(event.target.value)}
-              placeholder="you@company.com"
-              autoComplete="email"
-              required
-            />
-            <button className="signin-continue" type="submit" disabled={loggingIn}>
-              {loggingIn ? "Opening workspace…" : "Continue with email"}
-            </button>
-            {loginError && <p className="signin-error" role="alert">{loginError}</p>}
-          </form>
-          <p className="signin-note">Email-only demo access. Your email is not verified.</p>
-        </section>
-      </main>
-    );
-  }
 
   return (
     <main
@@ -1056,7 +969,6 @@ export default function Home() {
               <strong>{userName}</strong>
               <span>{userEmail}</span>
             </span>
-            <button className="account-signout" onClick={logOut}>Sign out</button>
           </div>
         </div>
       </aside>
