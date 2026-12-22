@@ -1,26 +1,40 @@
-# Architecture and product choices
+# Architecture and product decisions
 
-## The slice
+## Product slice
+Folio focuses on one complete collaboration loop: enter a workspace, create or import a document, edit and format it, persist changes, then share it with a teammate at a deliberate permission level. It intentionally avoids recreating all of Google Docs.
 
-Folio focuses on one everyday loop: open a shared workspace, write and format a useful document, see it save, then bring in a teammate. The workspace is intentionally small: a document list, a single-page editor, and an ownership-aware share dialog. Entered email domains partition document access and teammate search.
+## Components
+- **Client:** Next.js App Router page implemented as a React client component. A browser-native `contentEditable` editor provides the formatting toolbar. The page manages document navigation, dialogs, import, notifications, and serialized autosave.
+- **API:** Next.js Route Handlers implement workspace identity, document list/create/read/update/delete, import, member search, share creation/removal, and unread-share notifications.
+- **Persistence:** Neon Postgres stores workspace users, documents, and document shares. `lib/db.ts` performs idempotent schema bootstrap and seeds reviewer accounts/documents. `lib/workspace.ts` resolves the caller from a request header.
+- **Content processing:** `lib/document-import.ts` converts TXT, Markdown, and DOCX to HTML. `lib/validation.ts` validates titles/roles and sanitizes rich text with an explicit formatting allowlist.
+- **Tests:** Node's built-in test runner covers identity normalization, title/role validation, HTML sanitization, and import conversion.
 
-## Shape of the system
+## Request and data flow
+1. The welcome screen accepts an email identity; the client stores it in browser local storage.
+2. API requests include that identity in `X-Folio-User-Email`.
+3. Route handlers normalize the email, derive its domain, and ensure a workspace record exists.
+4. Document queries restrict records to the workspace domain and either ownership or a share record. Mutations enforce ownership or editor permission.
+5. Editor changes update the local draft and trigger debounced writes. Writes are serialized/flushed before navigation; the API sanitizes HTML before persistence.
+6. Sharing is owner-only. A share row grants `viewer` or `editor` access and generates a notification for the recipient.
 
-- **UI:** Next.js App Router client UI with a focused `contentEditable` editor and a small formatting toolbar. Formatting is persisted as HTML so reopening a document preserves headings, lists, and emphasis.
-- **API:** Next.js Route Handlers implement document list/create/read/update/delete and owner-only share management.
-- **Persistence:** Neon Postgres stores workspace profiles, documents, and document shares. The API bootstraps the schema idempotently; domain scope, ownership, and edit permission are checked in database operations.
-- **Import and safety:** `.txt`, `.md`, and `.docx` files (up to 1 MB) are parsed on the server into editable HTML; Mammoth extracts Word text/basic formatting while Markdown keeps headings, emphasis, and lists. The API sanitizes imported and saved HTML against a strict formatting allowlist before persistence. Pasted content is inserted as plain text.
+## Data model
+- `collab_users`: email (primary key), display name, workspace domain.
+- `documents`: text ID, title, HTML content, owner email, workspace domain, updated timestamp, last editor.
+- `document_shares`: document ID, recipient email, role (`viewer` or `editor`), grant time, notification read timestamp.
+
+Foreign keys connect documents and shares to workspace users. Indexes support the document-list path. Schema setup uses idempotent DDL and seeds a small demo workspace.
 
 ## Deliberate tradeoffs
-
-- Email-only entry replaces verified authentication for this demo. The submitted email is a client-provided identity, so users can impersonate addresses; workspace-domain filtering is not an authentication or security boundary.
-- `contentEditable` plus browser formatting commands keeps the editor dependency-free and appropriate to a short assignment. It is a useful starter, not a substitute for a mature editor's selection model, accessibility, and cross-browser behavior.
-- Import intentionally targets readable document content rather than full file fidelity: Word images, comments, and page layout are not preserved, and arbitrary attachments are out of scope.
-- Saves are debounced, serialized, and flushed before switching documents or accounts so navigation does not discard a pending edit. The UI surfaces a failure state. Concurrent live co-editing and conflict resolution are out of scope.
+- **Identity is not security.** There is no password or verified-email flow. The caller identity is supplied by the browser and can be forged; domain separation is not a trustworthy tenant boundary until authentication is added. The current flow is only suitable for a demo with non-sensitive content.
+- **Editor scope is narrow.** `contentEditable` keeps the dependency footprint small but complex selection behavior, accessibility, and cross-browser consistency need further QA.
+- **Import favors readable content.** DOCX images, comments, and page layout are not preserved. Imports are capped at 1 MB.
+- **No live merge semantics.** Saves are debounced/serialized within one browser session, but there is no CRDT/OT, cross-user presence, or revision conflict detection.
+- **Bootstrap on API request** simplifies reviewer setup; a mature deployment should use explicit migrations and controlled seed data.
 
 ## Next 2–4 hours
-
-1. Replace unverified email entry with real authentication and derive the caller from a signed session, not a request field.
-2. Add revision-aware writes and a lightweight activity/version history to prevent silent overwrites.
-3. Evaluate the editor with keyboard-only and screen-reader testing, then adopt a structured editor if the product needs collaboration or comments.
-4. Add deployment smoke tests and revision-aware writes before expanding collaboration features.
+1. Replace local-storage/header identity with authenticated sessions (managed auth or verified magic links); derive caller identity from a server-validated session.
+2. Add document revisions/optimistic concurrency to prevent silent last-write-wins overwrites.
+3. Add deployment smoke tests and controlled demo-data reset.
+4. Run keyboard-only, screen-reader, paste, and cross-browser editor QA.
+5. Add lightweight activity/version history before attempting live collaboration.
