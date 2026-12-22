@@ -41,19 +41,17 @@ npm run dev
 
 Open http://localhost:3000.
 
-## Reviewer test accounts
+### Demo accounts
 
-The database bootstrap seeds these passwordless demo identities:
+The workspace opens as Anya. Use the **Switch demo account** selector in the lower-left sidebar to switch among:
 
-| Name | Email | Suggested test |
-|---|---|---|
-| Anya | anya@ajaia.demo | Owner; create and share documents |
-| Gautham | gautham@ajaia.demo | Has editor access to the seeded Project brief |
-| Srikanth | srikanth@ajaia.demo | Teammate for viewer-share tests |
+- Anya — `anya@ajaia.demo`
+- Gautham — `gautham@ajaia.demo`
+- Srikanth — `srikanth@ajaia.demo`
 
-Enter an email on the welcome screen. The selected identity is remembered in the current browser. All seeded accounts use the `ajaia.demo` workspace domain. A new address at the same domain can also join the demo workspace.
+All three accounts share the `ajaia.demo` workspace. The selector simulates identity for review; there is no password or verified authentication, so do not use this as production authentication.
 
-**Security warning:** this is not production authentication. Email ownership is not verified; the browser stores the chosen identity and sends it in the `X-Folio-User-Email` request header. A visitor can impersonate another address. Do not store real or sensitive data. API routes still check ownership, share roles, and workspace domain, but those controls cannot make an unverified identity trustworthy.
+**Security warning:** the browser sends the selected identity in the `X-Folio-User-Email` request header. A visitor can impersonate any seeded account. Do not store real or sensitive data. API routes check ownership, share roles, and workspace domain, but those controls cannot make an unverified identity trustworthy.
 
 ## Supported workflow
 
@@ -74,7 +72,7 @@ npm run build
 
 ## Deployment
 
-The app is structured for Vercel. Import `anyajha/folio`, configure `DATABASE_URL` in the Vercel Production environment (and Preview if needed), and deploy `main`. Add the exact production domain to this README only after visiting it and testing the database-backed flows.
+The app is structured for Vercel. Configure `DATABASE_URL` in the Production environment (and Preview if needed), and deploy `main`. The current deployment is [folio-topaz-omega-53.vercel.app](https://folio-topaz-omega-53.vercel.app/); the UI loads, but database-backed document API requests failed in the latest smoke test. Verify the Vercel database configuration and test persistence/sharing before reviewer use. The Google Drive folder and walkthrough video are not included yet; see [SUBMISSION.md](./SUBMISSION.md).
 
 ## Scope and limitations
 

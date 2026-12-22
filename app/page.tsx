@@ -14,6 +14,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { DEMO_USERS } from "@/lib/demo-users";
 import { ShareRole } from "@/lib/validation";
 
 type DocumentItem = {
@@ -168,11 +169,7 @@ function Avatar({ email, large = false }: { email: string; large?: boolean }) {
 }
 
 export default function Home() {
-  const user: WorkspaceUser = {
-    email: "anya@ajaia.demo",
-    name: "Anya",
-    domain: "ajaia.demo",
-  };
+  const [user, setUser] = useState<WorkspaceUser>(DEMO_USERS[0]);
   const [documents, setDocuments] = useState<DocumentItem[]>([]);
   const [current, setCurrent] = useState<DocumentItem | null>(null);
   const [status, setStatus] = useState<Status>("loading");
@@ -502,6 +499,33 @@ export default function Home() {
     setCurrent(document);
     setStatus("saved");
     setError("");
+  }
+
+  async function switchDemoUser(email: string) {
+    const nextUser = DEMO_USERS.find((demoUser) => demoUser.email === email);
+    if (!nextUser) {
+      setError("Choose one of the available demo accounts.");
+      return;
+    }
+    if (nextUser.email === userEmail) return;
+    if (!(await flushCurrent())) {
+      setError("Your current document could not be saved. Try again before switching accounts.");
+      return;
+    }
+
+    lastSavedSnapshot.current = "";
+    setUser(nextUser);
+    setDocuments([]);
+    setCurrent(null);
+    setShareNotifications([]);
+    setEditingDocumentId(null);
+    setShareOpen(false);
+    setShareEmail("");
+    setMemberSearch("");
+    setError("");
+    setShareError("");
+    setStatus("loading");
+    setFilter("all");
   }
 
   function format(command: string, value?: string) {
@@ -969,6 +993,18 @@ export default function Home() {
               <strong>{userName}</strong>
               <span>{userEmail}</span>
             </span>
+            <label className="visually-hidden" htmlFor="demo-account">Switch demo account</label>
+            <select
+              id="demo-account"
+              className="account-select"
+              value={userEmail}
+              aria-label="Switch demo account"
+              onChange={(event) => void switchDemoUser(event.target.value)}
+            >
+              {DEMO_USERS.map((demoUser) => (
+                <option key={demoUser.email} value={demoUser.email}>{demoUser.name}</option>
+              ))}
+            </select>
           </div>
         </div>
       </aside>

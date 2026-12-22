@@ -1,10 +1,5 @@
 import { neon } from "@neondatabase/serverless";
-
-const seedUsers = [
-  { email: "anya@ajaia.demo", name: "Anya" },
-  { email: "gautham@ajaia.demo", name: "Gautham" },
-  { email: "srikanth@ajaia.demo", name: "Srikanth" },
-];
+import { DEMO_USERS } from "@/lib/demo-users";
 export function getSql() {
   const connectionString = process.env.DATABASE_URL;
   if (!connectionString) {
@@ -80,11 +75,13 @@ export async function ensureSchema() {
     CREATE INDEX IF NOT EXISTS documents_owner_updated_idx
     ON documents(owner_email, updated_at DESC)
   `;
-  await Promise.all(seedUsers.map(async (user) => {
+  await Promise.all(DEMO_USERS.map(async (user) => {
     await sql`
       INSERT INTO collab_users (email, display_name, workspace_domain)
-      VALUES (${user.email}, ${user.name}, ${user.email.split("@")[1]})
-      ON CONFLICT (email) DO UPDATE SET display_name = EXCLUDED.display_name
+      VALUES (${user.email}, ${user.name}, ${user.domain})
+      ON CONFLICT (email) DO UPDATE
+      SET display_name = EXCLUDED.display_name,
+          workspace_domain = EXCLUDED.workspace_domain
     `;
   }));
   const legacyAccounts = [
