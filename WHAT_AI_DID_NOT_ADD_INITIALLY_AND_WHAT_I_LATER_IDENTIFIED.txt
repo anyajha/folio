@@ -1,0 +1,54 @@
+What AI Did Not Add Initially — Improvements I Later Identified
+
+During the development of Folio, I used AI assistance to speed up implementation and explore the initial product structure. However, the first AI-assisted output did not fully cover every interaction and user-experience detail I expected from a polished document editor.
+
+I reviewed the application myself, tested the workflows, noticed gaps, and explicitly pointed them out so they could be refined. The following are examples of areas where my product review and feedback helped shape the implementation.
+
+1. Overall Layout and Visual Structure
+
+The initial output needed further direction on the overall layout and how the different parts of the application should work together. I reviewed the workspace structure and pointed out the need for a clearer document layout, a more useful sidebar, better spacing, and a consistent visual hierarchy. The goal was to make the editor feel like a focused document workspace rather than a collection of separate UI elements.
+
+2. Font Size and Typography Controls
+
+I identified that the editing experience needed more complete typography controls. I pointed out the need to let users change font size and make text formatting easier to access. I also reviewed how typography controls should fit into the editor toolbar and how the selected formatting should apply to the document content.
+
+3. Table Facilities
+
+I noticed that basic text formatting was not enough for a document editor. I specifically pointed out the need for table functionality. The editor was then refined to support inserting a table by choosing the number of rows and columns, editing its cells, and removing a selected table when appropriate.
+
+4. Pop-up Dialogs and Their Interactions
+
+I reviewed the pop-ups used for actions such as creating documents, sharing documents, inserting tables, and confirming deletion. I pointed out that these dialogs needed to be more than visual shells: they needed clear information, suitable input fields, validation, error messages, and working actions.
+
+5. Buttons Inside Pop-ups
+
+I identified missing or incomplete button behaviour within dialogs. I pointed out that actions such as Create, Share, Insert, Cancel, and Delete should perform the expected operation, handle invalid input, and provide feedback. This helped turn the dialogs into functional parts of the application instead of static UI elements.
+
+6. Search Bar in the Share Files Flow
+
+I noticed that finding a document to share should not require users to manually go through a long list. I pointed out the need for a search field in the sharing flow so that users could find and select the documents they wanted to share more easily.
+
+7. Delete Button and Deletion Flow
+
+I identified the need for a clear delete action for documents. I also pointed out that deletion should be handled carefully, with a confirmation step and appropriate feedback, rather than allowing an accidental click to remove a document without warning. The delete operation should remain restricted to the document owner.
+
+8. Dropdown in the Search Bar
+
+I reviewed the search and filtering experience and pointed out the need for a dropdown control alongside the search functionality. This gives users a way to narrow the document list using categories such as all documents, documents they own, and documents shared with them, instead of relying only on title matching.
+
+What This Shows About My Use of AI
+
+I treated AI as a development assistant, not as a replacement for product thinking or testing. AI helped accelerate implementation, but I remained responsible for reviewing the result, identifying missing interactions, deciding what the user experience should support, and providing specific feedback to improve it.
+
+This iterative process involved:
+- Reviewing the generated implementation instead of accepting the first output as final.
+- Thinking through actual user workflows in the editor and workspace.
+- Identifying missing controls, incomplete interactions, and usability gaps.
+- Giving targeted feedback and refining the implementation based on those observations.
+- Checking that key UI elements had meaningful behaviour, not just visual presence.
+
+The examples above reflect the areas I specifically noticed and raised during development. They are intended to describe my review and feedback process, not to suggest that AI independently designed or implemented every product decision.
+
+Closing Note
+
+The most important learning was that generating code is only one part of building a product. A useful application also needs product judgment, attention to small interactions, workflow testing, and repeated refinement. My contribution was not limited to prompting for code; it included evaluating what the application was missing and guiding the improvements needed to make Folio more complete and usable.
