@@ -1,0 +1,11 @@
+Walkthrough video URL: NOT RECORDED
+
+Suggested 3–5 minute outline:
+1. Open a seeded document and show the formatting toolbar, rename, edit, and autosave.
+2. Create a document, import a plain-text .txt file, and reopen it from the document list.
+3. Share a document with Gautham as an editor, switch accounts, then show the shared document.
+4. Briefly show the viewer permission and explain the mock identity limitation.
+5. Explain the Neon persistence choice, sanitizer, and the intentionally deferred work.
+6. Mention AI assistance, the validation tests, and the checks run.
+
+Record and replace the status above with the unlisted video URL before external submission.
