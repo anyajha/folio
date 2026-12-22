@@ -3,7 +3,8 @@
 Folio is a lightweight collaborative document workspace built for the Ajaia product-engineering exercise. It focuses on one complete loop: create or import a document, edit and format it, autosave to Postgres, then share it with a teammate as a viewer or editor.
 
 ## Live review
-- **Production app:** Deployment for the latest documentation commit completed successfully on Vercel. Copy the public app domain from the deployment's **Visit** action; the deployment details are at https://vercel.com/anyajhas-projects/folio/316PujeDPxcBRaSwhuMe83KDtBa6. The public domain is not yet recorded here.
+- **Production app:** https://folio-q924l8kfa-anyajhas-projects.vercel.app/
+
 - **Source:** https://github.com/anyajha/folio
 - **Walkthrough:** See [WALKTHROUGH.txt](./WALKTHROUGH.txt); replace its placeholder with the unlisted recording URL.
 
