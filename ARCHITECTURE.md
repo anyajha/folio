@@ -2,7 +2,7 @@
 
 ## The slice
 
-Folio focuses on one everyday loop: open a shared workspace, write and format a useful document, see it save, then bring in a teammate. The workspace is intentionally small: a document list, a single-page editor, and an ownership-aware share dialog. Entered email domains partition document access and teammate search.
+Folio focuses on one everyday loop: open a shared workspace, write and format a useful document, see it save, then bring in a teammate. The workspace is intentionally small: a document list, a single-page editor, and an ownership-aware share dialog. Seeded demo identities share the `ajaia.demo` workspace and can be switched from the sidebar; email domains partition document access and teammate search.
 
 ## Shape of the system
 
@@ -13,7 +13,7 @@ Folio focuses on one everyday loop: open a shared workspace, write and format a 
 
 ## Deliberate tradeoffs
 
-- Email-only entry replaces verified authentication for this demo. The submitted email is a client-provided identity, so users can impersonate addresses; workspace-domain filtering is not an authentication or security boundary.
+- A sidebar selector for three seeded demo identities replaces verified authentication for this demo. The selected identity is client-provided, so users can impersonate accounts; workspace-domain filtering is not an authentication or security boundary.
 - `contentEditable` plus browser formatting commands keeps the editor dependency-free and appropriate to a short assignment. It is a useful starter, not a substitute for a mature editor's selection model, accessibility, and cross-browser behavior.
 - Import intentionally targets readable document content rather than full file fidelity: Word images, comments, and page layout are not preserved, and arbitrary attachments are out of scope.
 - Saves are debounced, serialized, and flushed before switching documents or accounts so navigation does not discard a pending edit. The UI surfaces a failure state. Concurrent live co-editing and conflict resolution are out of scope.

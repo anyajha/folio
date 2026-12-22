@@ -11,7 +11,7 @@ AI accelerated the initial implementation of the editor shell, the API route sca
 
 ## What I reviewed or changed
 
-- I did not treat generated persistence or access checks as trusted by default: I added explicit owner/editor checks, input bounds, seeded-account validation, and server-side HTML sanitization.
+- I did not treat generated persistence or access checks as trusted by default: I added explicit owner/editor checks, input bounds, idempotent demo-account seeding, and server-side HTML sanitization.
 - I changed the save flow to skip unchanged documents, serialize in-flight writes, and flush edits before navigation so a quick document or account switch does not discard pending work. Text paste/import also avoids carrying arbitrary HTML into the editor.
 - I kept the UI to one coherent workspace and left out live co-editing, comments, and full-fidelity `.docx` conversion rather than shipping placeholder controls.
 
