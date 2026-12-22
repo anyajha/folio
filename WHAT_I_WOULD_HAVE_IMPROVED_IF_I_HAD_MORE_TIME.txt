@@ -1,0 +1,39 @@
+What I Would Have Improved If I Had More Time
+
+Folio currently demonstrates the core document workflow: users can create and edit documents, import supported files, autosave changes, and share documents with viewer or editor permissions. With more development time, I would focus on making the product more complete, secure, and suitable for use by multiple organizations.
+
+1. A Dedicated Landing Page
+
+I would build a public landing page as the entry point to Folio. It would explain what Folio does, highlight its key features, and show how teams can use it to create, organize, and collaborate on documents. The page would include clear Sign In and Get Started actions, a short product demonstration, and information about security and collaboration. This would give new users context before they enter the workspace instead of taking them directly into the editor.
+
+2. Separate Workspaces for Different Organizations
+
+I would extend the current workspace model to support multiple independent organizations. Each organization would have its own workspace, members, documents, invitations, and settings. A user could belong to more than one organization and switch between those workspaces.
+
+At the data level, every organization-owned record would be associated with a stable organization or workspace ID. All document, member, and sharing queries would enforce that organization boundary on the server. This would prevent users from one organization from accessing another organization's information, even if they knew a document ID. I would also add organization creation, workspace invitations, member roles, and workspace administration.
+
+3. Single Sign-On (SSO)
+
+I would add Single Sign-On so that employees could access Folio using their organization's existing identity provider instead of managing a separate password. For an initial implementation, I would support OpenID Connect (OIDC), with options to add SAML 2.0 for enterprise identity providers later.
+
+An organization administrator would be able to configure the identity provider and associate it with the organization's verified email domain. During sign-in, Folio would redirect the user to the identity provider. After successful authentication, Folio would validate the returned tokens, establish a secure server-side session, and map the authenticated identity to the correct organization and user account. This would make account access easier for employees and allow organizations to manage access centrally.
+
+4. Verified Email Registration
+
+I would replace the current demo email-based identity selection with a proper registration and email-verification process. A user would enter an email address and request an account. Folio would generate a cryptographically secure, single-use verification token, store only a hash of that token with an expiry time, and send a verification link to the user's email address.
+
+When the user opens the link, the server would validate the token, check that it has not expired or already been used, and mark the email address as verified. The user could then complete registration and sign in. Verification links would expire after a limited period, and users would be able to request a new link. Rate limiting and generic responses would help reduce abuse and account enumeration.
+
+For organization workspaces, Folio could additionally support domain-based invitations or administrator approval. A matching email domain alone would not automatically grant access to private organization data; membership would still need to be authorized.
+
+5. Stronger Authorization and Session Security
+
+Along with verified email and SSO, I would introduce secure server-managed sessions using HttpOnly, Secure, and appropriate SameSite cookies. Every API request would derive the user's identity from the authenticated session rather than trusting an email address sent by the browser. I would strengthen organization-level authorization checks and add audit records for important actions such as sharing, access removal, and membership changes.
+
+6. Further Collaboration Improvements
+
+I would also work on real-time co-editing, collaborator presence, comments, document version history, and conflict handling. These features would help multiple people work on the same document while making changes easier to review and recover.
+
+Closing Note
+
+These improvements would take Folio beyond a focused document-editor prototype and move it toward a more complete collaboration product. My priority would be to establish secure identity and organization isolation first, then improve onboarding and enterprise sign-in, followed by richer collaboration features. The items in this document are proposed future enhancements; they are not being presented as features already implemented in the current version.
