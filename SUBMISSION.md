@@ -1,17 +1,39 @@
-# Submission contents
+# Submission checklist
 
-Included in this folder:
+## Included in this repository
+- [x] Source code — Next.js app, API routes, Neon database/bootstrap layer, import and validation helpers.
+- [x] `README.md` — local setup, run instructions, demo identities, features, limitations.
+- [x] `ARCHITECTURE.md` — system shape, data flow, data model, tradeoffs, next steps.
+- [x] `AI_WORKFLOW.md` — tools, AI contribution, human review decisions, verification commands.
+- [x] Automated tests — `tests/validation.test.mjs` and `tests/document-import.test.mjs`.
+- [x] `WALKTHROUGH.txt` — 3–5 minute recording outline and URL placeholder.
 
-- `README.md` — setup, run commands, supported workflow, and email-only workspace login details
-- `ARCHITECTURE.md` — prioritized product slice, system shape, tradeoffs, and next steps
-- `AI_WORKFLOW.md` — AI tools, changes made after review, and verification
-- `WALKTHROUGH.txt` — walkthrough recording status and outline
-- Next.js source, API routes, test, and dependency manifests
+## External items to finish before submission
+- [ ] **Google Drive folder link:** Not created. Google Drive integration is unavailable in this workspace; upload the repository/export and demo media to one Drive folder manually.
+- [ ] **Live product URL:** Add the verified Vercel production URL below. Deployment status alone is not a smoke test; open the URL and verify Neon-backed create/read/update/share.
+- [ ] **Walkthrough video URL:** Record a 3–5 minute walkthrough, upload as unlisted, and replace the placeholder in `WALKTHROUGH.txt`.
+- [ ] **Screenshots/demo GIF:** Capture welcome, editor/formatting, import, share dialog, and shared recipient view; put them in `assets/`.
+- [ ] **Final checks:** Run `npm test`, `npm run lint`, and `npm run build` on the final revision.
 
-Still needed for external review:
+## Reviewer test accounts
+These passwordless identities are seeded by the database bootstrap:
 
-- **Google Drive folder:** not created or uploaded from this environment.
-- **Live product URL:** not deployed. The app expects a Neon `DATABASE_URL`; deploy to Vercel after configuring the Neon branch and environment variable.
-- **Walkthrough video URL:** not recorded yet. See `WALKTHROUGH.txt` for the 3–5 minute outline.
+| Name | Email | Suggested review |
+|---|---|---|
+| Anya | `anya@ajaia.demo` | Owner; create and share |
+| Gautham | `gautham@ajaia.demo` | Seeded editor access on Project brief |
+| Srikanth | `srikanth@ajaia.demo` | Teammate for viewer-share tests |
 
-The app accepts email-only demo identities after it is configured with a database. Email ownership is not verified; see `README.md` and `ARCHITECTURE.md` before exposing it beyond a demo.
+All three belong to `ajaia.demo`. Enter the email in the welcome screen; the browser remembers the selected identity. A new address at the same domain can also join the workspace.
+
+**Security caveat:** identity is not authenticated. Any visitor can enter another user's email. Do not use real/sensitive content. API permission checks demonstrate the workflow but do not prevent identity impersonation.
+
+## Feature status reflected in source
+- **Implemented:** document create/read/update/delete, title editing, rich-text formatting, autosave, TXT/MD/DOCX import (1 MB cap), workspace member search, owner-controlled viewer/editor sharing, share notifications, server-side HTML sanitization, demo workspace seed data, validation/import tests.
+- **Incomplete/not implemented:** verified accounts, secure multi-tenant isolation, real-time co-editing, comments, revision history/conflict resolution, full-fidelity DOCX media/layout, production migration/monitoring workflow.
+- **Next 2–4 hours:** implement authenticated sessions; add optimistic concurrency and deployment smoke tests; run accessibility/editor QA; capture screenshots and record walkthrough.
+
+## URLs
+- Repository: https://github.com/anyajha/folio
+- Production: **PENDING — paste verified Vercel URL**
+- Walkthrough: **PENDING — see WALKTHROUGH.txt**
